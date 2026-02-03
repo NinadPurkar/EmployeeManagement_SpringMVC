@@ -1,0 +1,59 @@
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="http://www.springframework.org/schema/beans
+           http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context
+           http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <context:annotation-config/>
+
+    <!-- Constructor Injection -->
+    <bean id="departmentBean" class="org.example.springcore.Department">
+        <constructor-arg value ="1"/>
+        <constructor-arg value = "IT"/>
+    </bean>
+    <bean id="departmentBean2" class="org.example.springcore.Department">
+        <constructor-arg value ="2"/>
+        <constructor-arg value = "Finance"/>
+    </bean>
+
+    <!-- Setter Injection -->
+    <bean id = "employeeBean" class="org.example.springcore.Employee">
+        <property name="id" value = "1"/>
+        <property name="name" value = "Ninad"/>
+        <property name="department" ref ="departmentBean"/>
+    </bean>
+
+    <bean id = "employeeBean2" class="org.example.springcore.Employee">
+        <constructor-arg value = "2"/>
+        <constructor-arg value = "Harshita"/>
+        <constructor-arg ref = "departmentBean2"/>
+    </bean>
+
+    <bean id = "managerBean" class = "org.example.springcore.Manager">
+        <property name="managerId" value = "101"/>
+        <property name="managerName" value = "Nitin"/>
+        <property name="employees">
+            <list>
+                <ref bean = "employeeBean"/>
+                <ref bean = "employeeBean2"/>
+            </list>
+        </property>
+        <property name="employeeSet">
+            <set>
+                <ref bean = "employeeBean"/>
+                <ref bean = "employeeBean2"/>
+                <ref bean = "employeeBean"/>
+            </set>
+        </property>
+        <property name="employeeMap">
+            <map>
+                <entry key="1" value-ref = "employeeBean"/>
+                <entry key = "2" value-ref="employeeBean2"/>
+            </map>
+        </property>
+
+    </bean>
+
+</beans>

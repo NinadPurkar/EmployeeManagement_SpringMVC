@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans
+           https://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">
+        <property name="prefix" value="/WEB-INF/views/"/>
+        <property name="suffix" value=".jsp"/>
+    </bean>
+
+
+    <!-- Service Bean -->
+    <bean id="employeeService" class="com.ninad.ems.service.EmployeeServiceImpl">
+        <constructor-arg ref="employeeDAO"/>
+    </bean>
+
+    <!-- DAO Bean -->
+    <bean id="employeeDAO" class="com.ninad.ems.dao.EmployeeDAOImpl"/>
+
+    <!-- Controller Bean -->
+    <bean id="employeeController" class="com.ninad.ems.controller.EmployeeController">
+        <constructor-arg ref="employeeService"/>
+    </bean>
+
+    <!-- Department Beans -->
+    <bean id="departmentService" class="com.ninad.ems.service.DepartmentServiceImpl">
+        <constructor-arg ref="departmentDAO"/>
+    </bean>
+
+    <bean id="departmentDAO" class="com.ninad.ems.dao.DepartmentDAOImpl"/>
+
+    <bean id="departmentController" class="com.ninad.ems.controller.DepartmentController">
+        <constructor-arg ref="departmentService"/>
+    </bean>
+
+</beans>
